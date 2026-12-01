@@ -1,0 +1,1 @@
+SAR flood inventory area (2018-2024, 30 m EPSG:32632): 4,405.7 km² (4.55% of the 96,771.54 km² Upper Benue Basin domain; 4,895,242 flooded pixels).

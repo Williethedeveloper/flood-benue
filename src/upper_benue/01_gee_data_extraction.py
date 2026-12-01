@@ -151,13 +151,13 @@ flow_accum = flow_accum.unmask(1)
 
 slope_rad = slope.multiply(3.141592 / 180.0)
 tan_slope = slope_rad.tan().where(slope_rad.tan().lte(0), 0.001)
-twi = flow_accum.add(1).multiply(30).log().divide(tan_slope).rename('twi').unmask(0)
-spi = flow_accum.add(1).multiply(30).multiply(tan_slope).rename('spi').unmask(0)
+twi = flow_accum.add(1).multiply(30).divide(tan_slope).log().rename('twi').unmask(0)
+spi = flow_accum.add(1).multiply(30).multiply(tan_slope).log().rename('spi').unmask(0)
 
 river_mask = flow_accum.gt(1000)
 # Expand fastDistanceTransform neighborhood to 1024 pixels (~30km) so all basin pixels have distance
 dist_river_raw = river_mask.fastDistanceTransform(1024).sqrt().multiply(30)
-dist_river = dist_river_raw.unmask(50000).clip(aoi).rename('distance_to_river')
+dist_river = dist_river_raw.min(50000).unmask(50000).clip(aoi).rename('distance_to_river')
 
 # B. Climate Conditioning Factors
 chirps = ee.ImageCollection("UCSB-CHG/CHIRPS/DAILY").filterBounds(aoi).filterDate('2018-01-01', '2024-12-31')
